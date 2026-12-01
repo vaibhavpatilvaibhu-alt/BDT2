@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}{% block content %}<div class="eyebrow">DATA INSIGHTS</div><h2 class="fw-bold">Passenger analytics</h2><div class="row g-3 mt-2"><div class="col-lg-6"><div class="panel"><h5>Passengers by route</h5><canvas id="routes"></canvas></div></div><div class="col-lg-6"><div class="panel"><h5>Passengers by hour</h5><canvas id="hours"></canvas></div></div><div class="col-lg-6"><div class="panel"><h5>Top stops</h5><canvas id="stops"></canvas></div></div><div class="col-lg-6"><div class="panel"><h5>Export</h5><p>Download your uploaded and processed records.</p><a class="btn btn-primary" href="{{ url_for('export_csv') }}">Export CSV</a></div></div></div>{% endblock %}{% block scripts %}<script>
+fetch('/api/analytics').then(r=>r.json()).then(d=>{
+const make=(id,labels,values,type='bar')=>new Chart(document.getElementById(id),{type,data:{labels,datasets:[{label:'Passengers',data:values,borderWidth:2,borderRadius:5}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+make('routes',d.routes.map(x=>x.name),d.routes.map(x=>x.passengers));
+make('hours',d.hours.map(x=>x.hour),d.hours.map(x=>x.passengers),'line');
+make('stops',d.stops.map(x=>x.name),d.stops.map(x=>x.passengers));
+});</script>{% endblock %}

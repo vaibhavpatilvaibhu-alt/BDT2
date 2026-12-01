@@ -1,0 +1,9 @@
+route_id,route_name,stop_name,latitude,longitude,travel_date,travel_hour,passenger_count,trip_count
+SYN-01,Sample Route North,Sample Stop A,12.9716,77.5946,2026-11-01,8,42,2
+SYN-01,Sample Route North,Sample Stop B,12.9760,77.6010,2026-11-01,9,35,2
+SYN-02,Sample Route East,Sample Stop C,12.9650,77.6100,2026-11-01,18,57,3
+SYN-02,Sample Route East,Sample Stop D,12.9580,77.6200,2026-11-01,19,49,3
+SYN-03,Sample Route South,Sample Stop E,12.9450,77.5900,2026-11-02,8,28,1
+SYN-03,Sample Route South,Sample Stop F,12.9380,77.6000,2026-11-02,17,63,3
+SYN-01,Sample Route North,Sample Stop A,12.9716,77.5946,2026-11-02,18,51,2
+SYN-02,Sample Route East,Sample Stop C,12.9650,77.6100,2026-11-02,7,31,2
